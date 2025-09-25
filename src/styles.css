@@ -1,0 +1,297 @@
+:root {
+  --color-red: #dc2626;
+  --color-amber: #d97706;
+  --color-green: #059669;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --border-radius: 8px;
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-900);
+  line-height: 1.5;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+header {
+  background: white;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--color-gray-200);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-gray-800);
+}
+
+header p {
+  margin: 0;
+  color: var(--color-gray-600);
+  font-size: 1.125rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.panel {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.panel h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-gray-800);
+}
+
+.panel:last-child {
+  margin-bottom: 0;
+}
+
+/* Input styling */
+textarea {
+  width: 100%;
+  min-height: 300px;
+  padding: 0.75rem;
+  border: 2px solid var(--color-gray-300);
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.help-text {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.875rem;
+  color: var(--color-gray-500);
+}
+
+/* Traffic light chip */
+.traffic-light {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: white;
+}
+
+.chip.red {
+  background-color: var(--color-red);
+}
+
+.chip.amber {
+  background-color: var(--color-amber);
+}
+
+.chip.green {
+  background-color: var(--color-green);
+}
+
+.verdict {
+  font-weight: 500;
+  color: var(--color-gray-700);
+}
+
+/* Metrics table */
+.metrics-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.metrics-table td {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.metrics-table td:first-child {
+  color: var(--color-gray-600);
+  font-weight: 500;
+}
+
+.metrics-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+
+.metrics-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Readability scores */
+.readability-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.score {
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--color-gray-50);
+  border-radius: var(--border-radius);
+}
+
+.score label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-gray-600);
+  margin-bottom: 0.5rem;
+}
+
+.score span {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+
+/* Suggestions list */
+.suggestions-list {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.suggestions-list li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.suggestions-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Export buttons */
+.export-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-gray-300);
+  background: white;
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-400);
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  header {
+    padding: 1.5rem 0;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .readability-scores {
+    grid-template-columns: 1fr;
+  }
+
+  .export-buttons {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* Focus styles for accessibility */
+button:focus,
+textarea:focus {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-gray-300: #000;
+    --color-gray-600: #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

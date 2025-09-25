@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assessment Readability Checker</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Assessment Readability Checker</h1>
+        <p>Analyze your text for readability and get actionable suggestions</p>
+      </header>
+
+      <main class="container">
+        <div class="input-column">
+          <div class="panel">
+            <h2>
+              <label for="text-input">Your Text</label>
+            </h2>
+            <textarea
+              id="text-input"
+              placeholder="Paste or type your text..."
+              rows="20"
+              aria-describedby="text-help"
+            ></textarea>
+            <p id="text-help" class="help-text">
+              Start typing or paste text to see real-time readability analysis
+            </p>
+          </div>
+        </div>
+
+        <div class="analysis-column">
+          <div class="panel" id="overview-panel">
+            <h2>Overview</h2>
+            <div id="traffic-light" class="traffic-light" aria-live="polite">
+              <span class="chip green">Ready</span>
+              <span class="verdict">Enter text to analyze</span>
+            </div>
+          </div>
+
+          <div class="panel" id="metrics-panel">
+            <h2>Metrics</h2>
+            <table id="metrics-table" class="metrics-table">
+              <tbody>
+                <tr><td>Words</td><td id="word-count">0</td></tr>
+                <tr><td>Sentences</td><td id="sentence-count">0</td></tr>
+                <tr><td>Avg sentence length</td><td id="avg-sentence-length">0</td></tr>
+                <tr><td>Unique word ratio</td><td id="unique-word-ratio">0%</td></tr>
+                <tr><td>Long sentences</td><td id="long-sentences">0</td></tr>
+                <tr><td>Jargon density</td><td id="jargon-density">0%</td></tr>
+                <tr><td>Passive voice count</td><td id="passive-voice">0</td></tr>
+                <tr><td>Nominalizations count</td><td id="nominalizations">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel" id="readability-panel">
+            <h2>Readability</h2>
+            <div class="readability-scores">
+              <div class="score">
+                <label>Flesch Reading Ease</label>
+                <span id="flesch-ease">0</span>
+              </div>
+              <div class="score">
+                <label>Flesch-Kincaid Grade</label>
+                <span id="flesch-grade">0.0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="issues-panel">
+            <h2>Issues & Suggestions</h2>
+            <ol id="suggestions-list" class="suggestions-list">
+              <li>Enter text to see suggestions</li>
+            </ol>
+          </div>
+
+          <div class="panel" id="export-panel">
+            <h2>Export</h2>
+            <div class="export-buttons">
+              <button id="copy-json" disabled>Copy JSON</button>
+              <button id="copy-suggestions" disabled>Copy Suggestions</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
