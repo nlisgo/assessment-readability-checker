@@ -180,22 +180,22 @@ export function overallTrafficLightScore(metrics: Metrics): TrafficLightScore {
   // Calculate long sentence ratio (per 10 sentences)
   const longSentenceRatio = sentenceCount > 0 ? (longSentenceCount / sentenceCount) * 10 : 0;
 
-  // Red conditions (most severe issues)
+  // Red conditions (most severe issues) - relaxed for scientific writing
   if (
-    fleschReadingEase < 30 ||
-    avgSentenceLength > 28 ||
-    jargonDensity >= 0.12 ||
-    longSentenceRatio >= 4
+    fleschReadingEase < 20 ||
+    avgSentenceLength > 35 ||
+    jargonDensity >= 0.15 ||
+    longSentenceRatio >= 6
   ) {
     return 'red';
   }
 
-  // Amber conditions (moderate issues)
+  // Amber conditions (moderate issues) - more generous thresholds
   if (
-    (fleschReadingEase >= 30 && fleschReadingEase < 60) ||
-    (avgSentenceLength >= 18 && avgSentenceLength <= 28) ||
-    (jargonDensity >= 0.06 && jargonDensity < 0.12) ||
-    longSentenceRatio >= 2
+    (fleschReadingEase >= 20 && fleschReadingEase < 50) ||
+    (avgSentenceLength >= 25 && avgSentenceLength <= 35) ||
+    (jargonDensity >= 0.08 && jargonDensity < 0.15) ||
+    longSentenceRatio >= 3
   ) {
     return 'amber';
   }
@@ -209,30 +209,30 @@ export function suggestions(metrics: Metrics, passiveMatches: MatchResult, nomin
 
   // Prioritize suggestions by severity
 
-  // Flesch Reading Ease
-  if (metrics.fleschReadingEase < 30) {
-    suggestions.push('Text is very hard to read. Shorten sentences and use simpler words to aim for Flesch Reading Ease ≥ 60.');
-  } else if (metrics.fleschReadingEase < 60) {
-    suggestions.push('Consider simplifying language. Aim for Flesch Reading Ease ≥ 60 by using shorter sentences and common words.');
+  // Flesch Reading Ease - adjusted thresholds for scientific writing
+  if (metrics.fleschReadingEase < 20) {
+    suggestions.push('Text is extremely hard to read. Shorten sentences and use simpler words when possible.');
+  } else if (metrics.fleschReadingEase < 40) {
+    suggestions.push('Consider simplifying language where appropriate. Scientific writing can be technical but should remain clear.');
   }
 
-  // Long sentences
-  if (metrics.longSentenceCount > 0) {
-    suggestions.push(`Break up long sentences (${metrics.longSentenceCount} detected with >25 words). Split into shorter, clearer sentences.`);
+  // Long sentences - more generous for scientific writing
+  if (metrics.longSentenceCount > 0 && (metrics.longSentenceCount / metrics.sentenceCount) > 0.3) {
+    suggestions.push(`Many long sentences detected (${metrics.longSentenceCount} with >25 words). Consider breaking complex ideas into shorter sentences.`);
   }
 
-  // Average sentence length
-  if (metrics.avgSentenceLength > 25) {
-    suggestions.push(`Average sentence length is ${metrics.avgSentenceLength.toFixed(1)} words. Aim for 15-20 words per sentence.`);
+  // Average sentence length - more generous threshold
+  if (metrics.avgSentenceLength > 30) {
+    suggestions.push(`Average sentence length is ${metrics.avgSentenceLength.toFixed(1)} words. Consider shorter sentences for better flow.`);
   }
 
-  // Jargon density
-  if (metrics.jargonDensity >= 0.12) {
+  // Jargon density - adjusted for scientific terminology
+  if (metrics.jargonDensity >= 0.15) {
     const examples = jargonResults.matches.length > 0 ? ` (e.g., ${jargonResults.matches.slice(0, 3).join(', ')})` : '';
-    suggestions.push(`High jargon density (${(metrics.jargonDensity * 100).toFixed(1)}% of words)${examples}. Consider plain alternatives.`);
-  } else if (metrics.jargonDensity >= 0.06) {
+    suggestions.push(`Very high jargon density (${(metrics.jargonDensity * 100).toFixed(1)}% of words)${examples}. Consider plain alternatives where possible.`);
+  } else if (metrics.jargonDensity >= 0.10) {
     const examples = jargonResults.matches.length > 0 ? ` (e.g., ${jargonResults.matches.slice(0, 3).join(', ')})` : '';
-    suggestions.push(`Moderate jargon usage${examples}. Replace technical terms with simpler alternatives where possible.`);
+    suggestions.push(`Moderate jargon usage${examples}. Consider simpler alternatives for broader accessibility.`);
   }
 
   // Passive voice
